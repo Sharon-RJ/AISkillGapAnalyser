@@ -1,8 +1,18 @@
-# AI-Powered Skill Gap Analyzer & Career Recommendation System
+# 📊 AI-Powered Skill Gap Analyzer & Career Recommendation System
 
-> Built with **FastAPI** · **spaCy NLP** · **React** · **SQLite** · **Recharts**
+> **A modern Full-Stack Career Intelligence platform** built with **FastAPI** · **React** · **SQLite** · **spaCy NLP & Regular Expressions** · **Recharts**.
 
-## 🚀 Quick Start
+Inspired by LinkedIn's career insights, this platform parses applicant resumes (PDF/DOCX/TXT), matches them against preset or custom pasted job descriptions, computes dynamic matching scores, highlights missing skills, and recommends direct learning roadmaps with Coursera/Udemy/freeCodeCamp resources.
+
+---
+
+## 🚀 Presentation-Ready Report
+We have included a full, multi-page presentation-ready project report PDF in the root of the repository:
+📄 **[AI_Skill_Gap_Analyzer_Project_Report.pdf](file:///d:/AISkillGapAnalyser/AI_Skill_Gap_Analyzer_Project_Report.pdf)**
+
+---
+
+## 🛠️ Quick Start
 
 ### 1. Backend Setup (Python)
 
@@ -12,91 +22,93 @@ cd backend
 # Install dependencies
 pip install -r requirements.txt
 
-# Download spaCy language model
-python -m spacy download en_core_web_sm
-
-# Start the API server
-uvicorn main:app --reload --port 8000
+# Start the API server on port 8001
+uvicorn main:app --reload --port 8001
 ```
 
-Backend runs at → http://localhost:8000
-API docs at → http://localhost:8000/docs
+* Backend API runs at: `http://localhost:8001`
+* Interactive API Documentation (Swagger UI): `http://localhost:8001/docs`
 
 ---
 
-### 2. Frontend Setup (React)
+### 2. Frontend Setup (Vite + React)
 
 ```bash
 cd frontend
 
-# Install dependencies
+# Install Node modules
 npm install
 
-# Start dev server
+# Start the Vite local development server
 npm run dev
 ```
 
-Frontend runs at → http://localhost:5173
+* Frontend runs at: `http://localhost:5173`
 
 ---
 
 ## 📁 Project Structure
 
-```
+```text
 AISkillGapAnalyser/
 ├── backend/
-│   ├── main.py           ← FastAPI app (all endpoints)
-│   ├── nlp_engine.py     ← spaCy NLP + 500+ skill taxonomy
-│   ├── parser.py         ← PDF/DOCX text extraction
-│   ├── gap_analyzer.py   ← Skill gap + match score logic
-│   ├── recommender.py    ← Learning resources + career paths
-│   ├── job_templates.py  ← 8 preloaded job descriptions
-│   ├── database.py       ← SQLAlchemy + SQLite config
-│   ├── models.py         ← ORM models
+│   ├── main.py           ← FastAPI app & REST endpoints
+│   ├── nlp_engine.py     ← 500+ skill taxonomy & NLP extraction logic
+│   ├── parser.py         ← pypdf + python-docx parser for resumes
+│   ├── gap_analyzer.py   ← Skill gap comparator & score calculator
+│   ├── recommender.py    ← Curated Coursera/Udemy/freeCodeCamp roadmaps
+│   ├── job_templates.py  ← 8 standard job roles (Frontend, Backend, ML...)
+│   ├── database.py       ← SQLAlchemy ORM database initialization
+│   ├── models.py         ← SQLite history data tables
 │   └── requirements.txt
 │
 ├── frontend/
 │   ├── src/
-│   │   ├── pages/        ← Home, Analyze, Results, Dashboard
-│   │   ├── components/   ← Navbar
-│   │   ├── App.jsx       ← Router
-│   │   └── index.css     ← Design system (dark navy theme)
+│   │   ├── pages/        ← Home, Analyze, Results, Dashboard pages
+│   │   ├── components/   ← Sticky blur glassmorphism Navbar
+│   │   ├── App.jsx       ← React Router layout routing
+│   │   └── index.css     ← Global design system (Navy + Electric Blue)
 │   ├── index.html
-│   ├── vite.config.js
+│   ├── vite.config.js    ← Local API proxy routes (bypassing CORS)
 │   └── package.json
 │
+├── AI_Skill_Gap_Analyzer_Project_Report.pdf  ← Presentation report document
+├── .gitignore            ← Exclusion rules for node_modules, logs, and SQLite DBs
 └── README.md
 ```
+
+---
+
+## ⚡ Key Platform Features
+
+* **Drag-and-Drop Resume Parser**: Instantly extracts text and groups skills into organized tech domains (Languages, Cloud/DevOps, Testing, Databases, Frontend, Backend, AI/ML, etc.).
+* **8 Preloaded Job Templates**: Preset required skill profiles for popular software engineering tracks.
+* **Custom "Paste JD" Matcher**: Allows copying raw job text. The system automatically pulls required skills, displays them as visual interactive chips, and lets users add custom requirements or remove matches before running analysis.
+* **Interactive Data Visualization**: Shows radar profiles matching user skills vs. job targets, score comparisons, and progress trackers using **Recharts**.
+* **SQL Database History**: Saves past uploads, match scores, and dates inside SQLite with a dashboard logger.
+
+---
 
 ## 🔌 API Endpoints
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/upload-resume` | Upload PDF/DOCX, extract skills |
-| POST | `/api/analyze` | Gap analysis + recommendations |
-| GET | `/api/jobs` | All job templates |
-| GET | `/api/history` | Past analyses |
-| DELETE | `/api/history/{id}` | Delete analysis |
-| GET | `/health` | Health check |
-
-## 🧠 AI/NLP Details
-
-- **Engine**: spaCy `en_core_web_sm` + PhraseMatcher
-- **Skill Database**: 500+ skills across 12 categories
-- **Fallback**: Regex-based matching if spaCy unavailable
-- **Gap Score**: `(matched / required) × 100`
-
-## 🎨 Tech Stack
-
-| Layer | Technology |
-|-------|-----------|
-| Frontend | React 18, Vite, Framer Motion |
-| Charts | Recharts (Radar + Bar) |
-| Backend | FastAPI, Python 3.10+ |
-| NLP | spaCy en_core_web_sm |
-| Resume Parsing | PyPDF2, python-docx |
-| Database | SQLite (SQLAlchemy ORM) |
+| :--- | :--- | :--- |
+| **POST** | `/api/upload-resume` | Receives PDF/DOCX, returns extracted text & skills |
+| **POST** | `/api/analyze` | Compares profile vs. JD, returns gap analysis & roadmap |
+| **GET** | `/api/jobs` | Fetches preloaded template roles |
+| **GET** | `/api/history` | Fetches SQLite saved analyses history |
+| **DELETE**| `/api/history/{id}` | Deletes custom record from SQLite |
+| **GET** | `/health` | API health check |
 
 ---
 
-Made by Sharon Joseph · AI-Powered Skill Gap Analyzer
+## 🎨 Tech Stack Summary
+
+* **Frontend**: React 18, Vite, Framer Motion (animations), Recharts (charts), React Hot Toast (alerts)
+* **Backend**: FastAPI (Python), Uvicorn (server)
+* **Database**: SQLite (SQLAlchemy ORM)
+* **Text Parser**: `pypdf`, `python-docx`
+* **NLP Matching**: spaCy `en_core_web_sm` / clean Regular Expression boundaries
+
+---
+*Created by Sharon Joseph. Feel free to fork and build upon this platform!*
