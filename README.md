@@ -111,4 +111,3 @@ AISkillGapAnalyser/
 * **NLP Matching**: spaCy `en_core_web_sm` / clean Regular Expression boundaries
 
 ---
-*Created by Sharon Joseph. Feel free to fork and build upon this platform!*
